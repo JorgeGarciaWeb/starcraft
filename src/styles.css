@@ -1,0 +1,30 @@
+    body {
+        background: #081322;
+        color: #e5c478;
+        font: 20px system-ui;
+        text-align: center;
+        padding: 30px
+    }
+
+    button,
+    label {
+        display: block;
+        margin: 20px auto;
+        padding: 16px
+    }
+
+    button {
+        background: #17344c;
+        color: #fff;
+        border: 1px solid #65d8ff;
+        border-radius: 12px;
+        font-size: 20px
+    }
+
+    p {
+        color: #8de4ff
+    }
+
+    input {
+        max-width: 100%
+    }
