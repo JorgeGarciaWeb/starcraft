@@ -1,28 +1,25 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>Protoss Voice Test</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protoss Command System</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
 
-<h1>PROTOSS COMMAND</h1>
+<body>
+    <h1>PROTOSS COMMAND</h1>
 
-<p id="status">Sistema en espera</p>
-<label>Audio original opcional 
-    <input id="file" type="file"
-        accept="audio/*">
-</label>
-<button id="start">Activar micrófono</button>
-<button id="test">Probar voz del Zealot</button>
-<button id="stop">Detener micrófono</button>
+    <p id="status">Sistema en espera</p>
 
-<p id="heard"></p>
+    <button id="start">Activar micrófono</button>
+    <button id="test">Probar voz del Zealot</button>
+    <button id="stop">Detener micrófono</button>
 
-<script>
-    const $ = id => document.getElementById(id), SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec, enabled = false, busy = false, running = false, url, audio = new Audio(), timer; const status = t => $('status').textContent = t;
-    function listen() {if (!enabled || busy || running || !rec) return; try {rec.start()} catch (e) {status(e.message)} }
-    function done() {if (!busy) return; busy = false; clearTimeout(timer); if (enabled) {status('Escuchando órdenes…'); setTimeout(listen, 350)} else status('Sistema en espera')}
-    function play() {if (busy) return; busy = true; if (running) rec.abort(); status('MY LIFE FOR AIUR!'); timer = setTimeout(done, 15000); if (url) {audio.src = url; audio.onended = done; audio.onerror = done; audio.play().catch(() => {status('No se pudo reproducir el audio'); done()})} else {const u = new SpeechSynthesisUtterance('My life for Aiur!'); u.lang = 'en-US'; u.pitch = .65; u.rate = .85; u.onend = done; u.onerror = done; speechSynthesis.speak(u)} }
-    $('file').onchange = e => {if (url) URL.revokeObjectURL(url); url = e.target.files[0] ? URL.createObjectURL(e.target.files[0]) : null}; $('test').onclick = play; $('stop').onclick = () => {enabled = false; if (running) rec.abort(); status('Sistema en espera')}; $('start').onclick = () => {if (!SR) {status('Este navegador no ofrece reconocimiento de voz. Prueba Safari con la página alojada en HTTPS.'); return } if (!rec) {rec = new SR(); rec.lang = 'es-ES'; rec.continuous = true; rec.interimResults = false; rec.onstart = () => {running = true; status('Escuchando órdenes…')}; rec.onend = () => {running = false; if (enabled && !busy) setTimeout(listen, 500)}; rec.onerror = e => {if (e.error !== 'aborted' && e.error !== 'no-speech') {enabled = false; status('Error de micrófono: ' + e.error)} }; rec.onresult = e => {if (busy || !enabled) return; for (let i = e.resultIndex; i < e.results.length; i++) {const t = e.results[i][0].transcript.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); $('heard').textContent = 'Detectado: ' + t; if (/\bactivo\s+(?:a\s+)?(?:los\s+)?(?:zealots?|zelots?|zelotes?|celotes?|fanaticos|silots?|zealotes?)\b/.test(t)) {play(); break} } }} enabled = true; listen()};</script>
+    <p id="heard"></p>
+
+    <script src="./script.js?v=15"></script>
+</body>
 
 </html>
