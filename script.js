@@ -12,14 +12,19 @@ let restartTimer;
 
 const units = [
     {
-        command: /\bactiv[oa]\s+(?:a\s+)?(?:los\s+)?fanaticos?\b/,
+        command: /\bfanaticos?\b/,
         audio: new Audio('./sounds/zealot/zealot.mp3'),
         message: 'MY LIFE FOR AIUR!'
     },
     {
-        command: /\bactiv[oa]\s+(?:a\s+)?(?:los\s+)?acechadores?\b/,
+        command: /\b(?:acechadores?|stalkers?)\b/,
         audio: new Audio('./sounds/stalker/stalker.mp3'),
         message: 'I AM HERE IN THE SHADOWS!'
+    },
+    {
+        command: /\b(?:templarios?|high templars?)\b/,
+        audio: new Audio('./sounds/highTemplar/highTemplar.mp3'),
+        message: 'My chance!'
     }
 ];
 

@@ -1,0 +1,264 @@
+:root {
+    --gold: #d6b66e;
+    --cyan: #45d9ff;
+    --background: #050b16;
+    --panel: #0c192b;
+    --muted: #8299ae;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, sans-serif;
+    color: var(--gold);
+    background:
+        radial-gradient(ellipse at top,
+            #142e49,
+            transparent 65%),
+        var(--background);
+}
+
+.terminal {
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* Cabecera */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.emblem {
+    font-size: 64px;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: 0 0 25px #d6b66566;
+}
+
+h1 {
+    font-size: clamp(24px, 4vw, 42px);
+    letter-spacing: 6px;
+    font-weight: 500;
+    margin: 15px 0 8px;
+}
+
+.subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 5px;
+}
+
+/* Monitor de voz */
+
+.monitor {
+    min-height: 145px;
+    position: relative;
+    text-align: center;
+    padding: 24px;
+    margin-bottom: 25px;
+    background: #071321;
+    border: 1px solid #26465a;
+    border-bottom: 2px solid #35617b;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #526475;
+}
+
+.listening .indicator {
+    background: var(--cyan);
+    box-shadow: 0 0 18px var(--cyan);
+    animation: pulse 1.5s infinite;
+}
+
+#status {
+    font-size: 21px;
+    color: var(--cyan);
+    letter-spacing: 1px;
+}
+
+#heard {
+    margin: 12px 0 0;
+    min-height: 22px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Tarjetas de unidades */
+
+.units {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.unit {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 20px;
+    text-align: center;
+    background: linear-gradient(160deg,
+            #14293d,
+            #081321 80%);
+    border: 1px solid #665939;
+    transition: all 0.3s ease;
+}
+
+.unit::before,
+.unit::after {
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+}
+
+.unit::before {
+    top: 0;
+    left: 0;
+    border-top: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+}
+
+.unit::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+}
+
+.unit-symbol {
+    font-size: 64px;
+    color: var(--cyan);
+    text-shadow: 0 0 25px #45d9ff55;
+}
+
+.unit h2 {
+    margin: 15px 0 5px;
+    font-size: 25px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+.unit-name {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.counter {
+    margin-top: 25px;
+    color: var(--cyan);
+    font-size: 35px;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+}
+
+.counter-label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Unidad activada */
+
+.unit.active {
+    border-color: var(--cyan);
+    box-shadow:
+        0 0 25px #45d9ff55,
+        inset 0 0 35px #45d9ff12;
+    background: linear-gradient(160deg,
+            #153e56,
+            #081321);
+}
+
+.unit.active .unit-symbol {
+    text-shadow: 0 0 35px var(--cyan);
+}
+
+/* Controles */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 15px 24px;
+    background: #101f30;
+    border: 1px solid #465d70;
+    color: #b6c8d8;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+    background: #162f44;
+}
+
+#start {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+#start:hover {
+    box-shadow: 0 0 20px #d6b66e33;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        letter-spacing: 2px;
+    }
+
+    .units {
+        gap: 10px;
+    }
+
+    .unit {
+        padding: 20px 10px;
+    }
+
+    .unit h2 {
+        font-size: 18px;
+        letter-spacing: 2px;
+    }
+
+    .controls button {
+        flex: 1 1 100%;
+    }
+}

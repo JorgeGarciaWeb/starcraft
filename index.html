@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protoss Command System</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <main class="terminal">
+
+        <header class="header">
+            <div class="emblem">◇</div>
+            <h1>PROTOSS COMMAND</h1>
+            <span class="subtitle">TACTICAL COMMAND SYSTEM</span>
+        </header>
+
+        <section class="monitor" id="monitor">
+            <div class="indicator"></div>
+            <span id="status">Sistema en espera</span>
+            <p id="heard"></p>
+        </section>
+
+        <section class="units">
+
+            <article class="unit" id="zealot">
+                <div class="unit-symbol">⟐</div>
+                <h2>ZEALOT</h2>
+                <span class="unit-name">Fanático</span>
+                <div class="counter" id="zealot-count">0</div>
+                <span class="counter-label">Activaciones</span>
+            </article>
+
+            <article class="unit" id="stalker">
+                <div class="unit-symbol">⟡</div>
+                <h2>STALKER</h2>
+                <span class="unit-name">Acechador</span>
+                <div class="counter" id="stalker-count">0</div>
+                <span class="counter-label">Activaciones</span>
+            </article>
+
+             <article class="unit" id="highTemplar">
+                <div class="unit-symbol">⟡</div>
+                <h2>HIGH TEMPLAR</h2>
+                <span class="unit-name">Alto templario</span>
+                <div class="counter" id="highTemplar-count">0</div>
+                <span class="counter-label">Activaciones</span>
+            </article>
+
+        </section>
+
+        <section class="controls">
+            <button id="start">Activar micrófono</button>
+            <button id="stop">Detener micrófono</button>
+            <button id="test">Probar audio</button>
+        </section>
+
+    </main>
+
+    <script>
+        const script = document.createElement('script');
+        script.src = './script.js?v=' + Date.now();
+        document.body.appendChild(script);
+
+        const statusElement = document.getElementById('status');
+        const monitor = document.getElementById('monitor');
+
+        const observer = new MutationObserver(() => {
+            const message = statusElement.textContent;
+
+            monitor.classList.toggle(
+                'listening',
+                message.includes('Escuchando')
+            );
+
+            document.querySelectorAll('.unit').forEach(unit => {
+                unit.classList.remove('active');
+            });
+
+            let unitId = null;
+
+            if (message.includes('MY LIFE FOR AIUR')) {
+                unitId = 'zealot';
+            }
+
+            if (message.includes('I AM HERE IN THE SHADOWS')) {
+                unitId = 'stalker';
+            }
+
+            if (unitId) {
+                document.getElementById(unitId)
+                    .classList.add('active');
+
+                const counter = document.getElementById(
+                    unitId + '-count'
+                );
+
+                counter.textContent =
+                    Number(counter.textContent) + 1;
+            }
+        });
+
+        observer.observe(statusElement, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+    </script>
+</body>
+
+</html>
