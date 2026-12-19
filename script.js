@@ -13,18 +13,18 @@ let restartTimer;
 const units = [
     {
         command: /\bfanaticos?\b/,
-        audio: new Audio('./sounds/zealot/zealot.mp3'),
-        message: 'MY LIFE FOR AIUR!'
+        audio: [
+            new Audio('./sounds/zealot/zealot.mp3'),
+            new Audio('./sounds/zealot/zealot_yes.mp3')
+        ],
     },
     {
         command: /\b(?:acechadores?|stalkers?)\b/,
         audio: new Audio('./sounds/stalker/stalker.mp3'),
-        message: 'I AM HERE IN THE SHADOWS!'
     },
     {
         command: /\b(?:templarios?|high templars?)\b/,
         audio: new Audio('./sounds/highTemplar/highTemplar.mp3'),
-        message: 'My chance!'
     }
 ];
 
@@ -128,7 +128,10 @@ async function play(unit) {
 
     status(unit.message);
 
-    const audio = unit.audio;
+    const randomIndex = Math.floor( Math.random() * unit.audio.length);
+
+    const audio = unit.audio[randomIndex];
+    console.log('accedo al audio ',audio)
 
     const done = () => {
         audio.onended = null;
