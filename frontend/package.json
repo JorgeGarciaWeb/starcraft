@@ -1,0 +1,27 @@
+{
+  "name": "Starcraft-TMG",
+  "version": "1.0.0",
+  "description": "Voice assistant for StarCraft tabletop games",
+  "author": "Jorge García",
+  "contributors": [],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "start-dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.23.0",
+    "vue": "^3.5.48"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
+    "eslint": "^10.17.0",
+    "vite": "^8.4.5"
+  }
+}
