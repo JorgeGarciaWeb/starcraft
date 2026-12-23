@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 
 const SR = window.SpeechRecognition ||
-           window.webkitSpeechRecognition;
+    window.webkitSpeechRecognition;
 
 let rec = null;
 let enabled = false;
@@ -128,10 +128,12 @@ async function play(unit) {
 
     status(unit.message);
 
-    const randomIndex = Math.floor( Math.random() * unit.audio.length);
+    const audios = Array.isArray(unit.audio)
+        ? unit.audio
+        : [unit.audio];
 
-    const audio = unit.audio[randomIndex];
-    console.log('accedo al audio ',audio)
+    const randomIndex = Math.floor(Math.random() * audios.length);
+    const audio = audios[randomIndex];
 
     const done = () => {
         audio.onended = null;
